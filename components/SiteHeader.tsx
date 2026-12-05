@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { Show, SignInButton, SignUpButton } from "@clerk/nextjs";
+import { Show, SignInButton, SignUpButton, useAuth, UserButton } from "@clerk/nextjs";
+import { usePathname } from "next/navigation";
 
 const SiteHeader = () => {
-  const isSignedIn = false;
-  const isLandingPage = true;
+
+  const pathname=usePathname();
+  const {isSignedIn} = useAuth();
+  const isLandingPage = pathname ==="/"
 
   return (
     <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between border-b border-white/6 bg-background/70 px-4 backdrop-blur-md md:px-8">
@@ -18,13 +21,13 @@ const SiteHeader = () => {
           alt="ThinkSpace"
           width={800}
           height={700}
-          className="h-12 w-auto"
+          className="h-14 w-auto"
           priority
         />
       </Link>
 
       {isLandingPage && (
-        <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+        <nav className="hidden items-center gap-8 text-muted-foreground md:flex">
           <Link href="#product" className="transition-colors hover:text-foreground">
             Product
           </Link>
@@ -37,10 +40,10 @@ const SiteHeader = () => {
         </nav>
       )}
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <Show when="signed-out">
           <SignInButton mode="modal">
-          <Button variant="ghost" size="sm">
+          <Button variant="ghost" >
              Sign in
           </Button>
           </SignInButton>
@@ -52,12 +55,14 @@ const SiteHeader = () => {
 
         <Show when="signed-in">
            {isLandingPage && (
-            <Button asChild size="sm">
+            <Button asChild>
               <Link href="/dashboard">
                   Dashboard
               </Link>
             </Button>
            )}
+
+           <UserButton/>
         </Show>
       </div>
     </header>
