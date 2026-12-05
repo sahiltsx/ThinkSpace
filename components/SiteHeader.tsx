@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Button } from "./ui/button";
+import { Show, SignInButton, SignUpButton } from "@clerk/nextjs";
 
 const SiteHeader = () => {
   const isSignedIn = false;
@@ -35,8 +37,28 @@ const SiteHeader = () => {
         </nav>
       )}
 
-      <div>
-        <Link href="/signin">Sign in</Link>
+      <div className="flex items-center gap-3">
+        <Show when="signed-out">
+          <SignInButton mode="modal">
+          <Button variant="ghost" size="sm">
+             Sign in
+          </Button>
+          </SignInButton>
+
+          <SignUpButton mode="modal">
+              <Button size="sm">Get started</Button>
+          </SignUpButton>
+        </Show>
+
+        <Show when="signed-in">
+           {isLandingPage && (
+            <Button asChild size="sm">
+              <Link href="/dashboard">
+                  Dashboard
+              </Link>
+            </Button>
+           )}
+        </Show>
       </div>
     </header>
   );
