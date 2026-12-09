@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { Show, SignInButton, SignUpButton, useAuth, UserButton } from "@clerk/nextjs";
+import { OrganizationSwitcher, Show, SignInButton, SignUpButton, useAuth, UserButton } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
 
 const SiteHeader = () => {
@@ -54,6 +54,10 @@ const SiteHeader = () => {
         </Show>
 
         <Show when="signed-in">
+          <OrganizationSwitcher 
+          afterCreateOrganizationUrl='/dashboard'
+          afterSelectOrganizationUrl='/dashboard'
+          />
            {isLandingPage && (
             <Button asChild>
               <Link href="/dashboard">
