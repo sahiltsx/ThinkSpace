@@ -158,8 +158,8 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-muted-foreground md:px-10">
-        Made with ❤️ by Sahil 
+      <footer className="border-white/10 px-6 py-8 text-center text-sm text-muted-foreground md:px-10">
+        Made by Sahil 
       </footer>
     </div>
   );
