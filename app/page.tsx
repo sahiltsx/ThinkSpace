@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MapAnnotations } from "./_component/MapAnnotations";
 import { PricingPlans } from "@/components/PricingPlan";
 import { AUDIENCES, STEPS, SURFACES } from "./_data/landing";
 
@@ -10,7 +9,6 @@ export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
       <section className="topo-bg px-6 pt-10 pb-24 md:px-10 md:pt-16">
-        <MapAnnotations />
         <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
           <SectionLabel>Early access</SectionLabel>
 
@@ -47,7 +45,7 @@ export default function Home() {
               aria-label="Outpost walkthrough: the agent draws an architecture diagram and writes the spec"
               className="size-full object-cover"
             >
-              <source src="/Vedio/heroVedio.mp4" type="video/mp4" />
+              <source src="/Vedio/heroVedio1.mp4" type="video/mp4" />
             </video>
           </div>
         </div>
@@ -72,7 +70,7 @@ export default function Home() {
       >
         <div className="mx-auto max-w-5xl">
           <div className="max-w-xl">
-            <SectionLabel>01 · Surfaces</SectionLabel>
+            <SectionLabel>Surfaces</SectionLabel>
             <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
               One agent, one workspace, your whole team
             </h2>
@@ -103,7 +101,7 @@ export default function Home() {
         className="border-t border-white/10 px-6 py-24 md:px-10"
       >
         <div className="mx-auto max-w-5xl">
-          <SectionLabel>02 · The route</SectionLabel>
+          <SectionLabel>The route</SectionLabel>
           <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
             Watch it think, not just the result
           </h2>
@@ -126,7 +124,7 @@ export default function Home() {
         className="border-t border-white/10 px-6 py-24 md:px-10"
       >
         <div className="mx-auto mb-12 max-w-5xl text-center">
-          <SectionLabel>03 · Pricing</SectionLabel>
+          <SectionLabel>Pricing</SectionLabel>
           <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
             Start free, upgrade when it clicks
           </h2>
@@ -138,13 +136,12 @@ export default function Home() {
       </section>
 
       <section className="topo-bg border-t border-white/10 px-6 py-28 md:px-10">
-        <MapAnnotations />
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
           <Image
-            src="/brand/mascot-dark.png"
-            alt=""
-            width={40}
-            height={40}
+            src="/Futuristic-image.png"
+            alt="ThinkSpace"
+            width={100}
+            height={100}
             className="opacity-80"
           />
           <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
