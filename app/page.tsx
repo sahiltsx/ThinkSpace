@@ -75,7 +75,7 @@ export default function Home() {
               One agent, one workspace, your whole team
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Outpost isn&apos;t another AI diagram generator. The same agent
+              Thinkspace isn&apos;t another AI diagram generator. The same agent
               reasons across your canvas and your docs, turning a rough sketch
               into a written spec without you copying anything by hand. And your
               team is right there with you.
@@ -135,29 +135,37 @@ export default function Home() {
         <PricingPlans />
       </section>
 
-      <section className="topo-bg border-t border-white/10 px-6 py-28 md:px-10">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-          <Image
-            src="/Futuristic-image.png"
-            alt="ThinkSpace"
-            width={100}
-            height={100}
-            className="opacity-80"
-          />
-          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-            Give your workspace a collaborator
-          </h2>
-          <Button asChild size="lg" className="gap-2 text-base">
-            <Link href="/sign-up">
-              Get started free <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-        </div>
-      </section>
-
-      <footer className="border-white/10 px-6 py-8 text-center text-sm text-muted-foreground md:px-10">
-        Made by Sahil 
-      </footer>
+    <section className="topo-bg border-t border-white/10 px-6 py-28 md:px-10">
+<div className="mx-auto flex max-w-3xl flex-col items-center gap-2 text-center">
+  <Image
+    src="/Futuristic-image.png"
+    alt="Thinkspace logo"
+    width={200}
+    height={200}
+    className="-mb-8 opacity-90 mix-blend-screen"
+  />
+  <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+    Give your workspace a collaborator
+  </h2>
+  <p className="max-w-md text-muted-foreground">
+    Bring your team and your AI agent into one shared canvas.
+  </p>
+  <Button asChild size="lg" className="mt-2 gap-2 text-base">
+    <Link href="/sign-up">
+      Get started free <ArrowRight className="size-4" />
+    </Link>
+  </Button>
+</div>
+</section>
+<footer className="border-t border-white/8 px-6 py-8 md:px-10">
+  <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground sm:flex-row">
+    <p>© 2026 Thinkspace. All rights reserved.</p>
+    <p className="inline-flex items-center gap-2">
+      <span className="size-1.5 rotate-45 bg-primary" />
+      Made by <span className="text-primary/90">Sahil Sharma</span>
+    </p>
+  </div>
+</footer>
     </div>
   );
 }
