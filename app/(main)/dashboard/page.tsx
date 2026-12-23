@@ -1,21 +1,12 @@
+import { Suspense } from "react";
+import UserGreeting from "@/components/UserGreeting";
 
-import { CheckUser } from "@/app/api/user/route"
-import { redirect } from "next/navigation";
-
-
-
-const dashboardPage = async() => {
-
-const user=await CheckUser();
-if(!user) redirect("/sign-in");
-
-
+const DashboardPage = () => {
   return (
-    <div className="p-5">
-       <h1 className="text-xl font-medium">Welcome , {user.name}</h1>
-       <p className="text-muted-foreground">Your id is {user.id}</p>
-    </div>
-  )
-}
+    <Suspense fallback={<div className="p-5">Loading...</div>}>
+      <UserGreeting />
+    </Suspense>
+  );
+};
 
-export default dashboardPage
+export default DashboardPage;
