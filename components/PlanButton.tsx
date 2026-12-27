@@ -1,8 +1,9 @@
 "use client"
 
 import { useAuth } from "@clerk/nextjs"
-import { useSubscription } from "@clerk/nextjs/experimental";
+import { SubscriptionDetailsButton, useSubscription } from "@clerk/nextjs/experimental";
 import { useUpgradeDialog } from "./UpgradeDialog";
+import { Button } from "./ui/button";
 
 const PlanButton = () => {
   const {orgId,has}=useAuth();
@@ -17,9 +18,29 @@ const PlanButton = () => {
 
   const isPaid=Boolean(paidPlan);
 
+  const planButton=(
+    <Button type="button"
+    onClick={isPaid ? undefined :()=>openUpgrade()}
+    className="flex h-full items-center px-3 font-medium text-muted-foreground bg-black transition-colors hover:bg-neutral-900">
+        {paidPlan ?.name ?? "Free"}
+    </Button>
+  )
+
+  const canManage=isPaid && (!orgId || has?.({permission:"org:sys_billing:manage"}));
   return (
-    <div>
-      PlanButton
+    <div className="flex h-8 items-center overflow-hidden rounded-full border border-white/10 bg-white/3 text-xs">
+      {canManage ? (
+        <SubscriptionDetailsButton for={payerType}>
+          {planButton}
+        </SubscriptionDetailsButton>
+      ):(
+        planButton
+      )}
+      {!isPaid && (
+        <Button className="h-full border border-white/10 px-3 font-medium text-primary transition-color bg-black hover:bg-neutral-900">
+          Upgrade
+        </Button>
+      )}
     </div>
   )
 }
